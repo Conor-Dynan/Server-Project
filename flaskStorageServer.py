@@ -1,22 +1,23 @@
 from markupsafe import escape
-from os import listdir
-from flask import Flask 
+from flask import Flask, render_template, send_file
 
 
-app = Flask(__name__)
+
+
+app = Flask(__name__, static_folder='static')
 
 @app.route("/")
 def hello_world():
-    directories = listdir(r"/home/cptndumbass")
-    return f'{directories}'
+    return render_template('index.html')
+
+@app.route("/video/")
+def serveVideo():
+    return render_template('video.html')
 
 @app.route("/<path:subpath>/")
 def hello(subpath):
 
-    path = f'/home/cptndumbass/{escape(subpath)}'
-    directories = listdir(path)
-    return f'{directories}'
+    path = f'static/{escape(subpath)}'
+    print(path)
+    return send_file(path)
 
-
-# TODO have the URL routes correspond to file system routes. This will work by starting with the home directory 
-#and appending url paths to it.
