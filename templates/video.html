@@ -7,12 +7,12 @@
     </head>
     <body>
         <h1>
-            Playing Video
+            Playing Video "{{file}}""
         </h1>
          <video width="340" height="240" controls >
-            <source src="{{ url_for('static' ,filename='YOUR FILE HERE.mp4') }}" type="video/mp4">
+            <source src="{{ url_for('static' ,filename=file) }}" type="video/mp4">
             Your browser doesn't support video.
-            <!---Most browsers dont support mkv :(-->
+            <!---Most browsers dont support mkv :'(-->
         </video>
        
     </body>
