@@ -33,7 +33,7 @@ def hello(subpath):
     path = f'static/{escape(subpath)}'
     return send_file(path)
 
-@app.route("/media/", defaults={'dirPath':'/static'})
+@app.route("/media/", defaults={'dirPath':'/static'})#ill fix this later
 @app.route("/media/<path:dirPath>")
 def dir_list(dirPath):
     
