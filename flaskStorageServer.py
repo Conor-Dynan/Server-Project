@@ -27,18 +27,20 @@ def serveVideo(fileRoute):
     
     return render_template('video.html', file = fileRoute)
 
-@app.route("/<path:subpath>/")
-def hello(subpath):
-
-    path = f'static/{escape(subpath)}'
-    return send_file(path)
-
-@app.route("/media/", defaults={'dirPath':'/static'})#ill fix this later
+@app.route("/media/", defaults={'dirPath':'static'})#ill fix later
 @app.route("/media/<path:dirPath>")
 def dir_list(dirPath):
     
     if not os.path.exists(dirPath):
         return abort(404)
+    elif '.mp4' in dirPath:
+        #this needs its own method
+        params = dirPath.split('/')
+        file = params[-1]
+        return render_template('video.html', file=file)
+    elif '.' in dirPath:
+        #same
+        return send_file(dirPath)
     
     files =  os.listdir(dirPath)
     return render_template('media.html', files=files)
