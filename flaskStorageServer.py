@@ -22,12 +22,7 @@ def upload():
         f.save(app.config["UPLOAD_FOLDER"] + f.filename)
     return render_template('index.html')
 
-@app.route("/video/<fileRoute>")
-def serveVideo(fileRoute):
-    
-    return render_template('video.html', file = fileRoute)
-
-@app.route("/media/", defaults={'dirPath':'static'})#ill fix later
+@app.route("/media/", defaults={'dirPath':'static'})
 @app.route("/media/<path:dirPath>")
 def dir_list(dirPath):
     
