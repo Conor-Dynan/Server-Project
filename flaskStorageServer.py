@@ -34,7 +34,6 @@ def dir_list(dirPath):
         file = params[-1]
         return render_template('video.html', file=file)
     elif '.' in dirPath:
-        #same
         return send_file(dirPath)
     
     files =  os.listdir(dirPath)
